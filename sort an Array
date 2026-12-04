@@ -1,0 +1,22 @@
+class Solution:
+    def sortArray(self, nums: list[int]) -> list[int]:
+        if len(nums)<=1:
+            return nums
+        m=len(nums)//2
+        a=self.sortArray(nums[:m])
+        b=self.sortArray(nums[m:])
+        r=[]
+        i=0
+        j=0
+        while i<len(a) and j<len(b):
+            if a[i]<=b[j]:
+                r.append(a[i])
+                i+=1
+            else:
+                r.append(b[j])
+                j+=1
+        r.extend(a[i:])
+        r.extend(b[j:])
+        return r
+
+        
