@@ -1,0 +1,19 @@
+class Solution:
+    def timeRequiredToBuy(self, tickets: list[int], k: int) -> int:
+        queue = deque(range(len(tickets)))
+        elapsed_time = 0
+
+        while queue:
+            person_idx = queue.popleft()
+            tickets[person_idx] -= 1
+            elapsed_time += 1
+
+            # Target person just bought their final ticket
+            if person_idx == k and tickets[person_idx] == 0:
+                return elapsed_time
+
+            # Re-queue if this person still needs more tickets
+            if tickets[person_idx] > 0:
+                queue.append(person_idx)
+
+        return elapsed_time
