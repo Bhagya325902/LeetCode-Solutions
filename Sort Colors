@@ -1,0 +1,16 @@
+class Solution:
+    def sortColors(self, nums: list[int]) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+        r=[]
+        for x in nums:
+            if x==0:
+                r.append(x)
+        for x in nums:
+            if x==1:
+                r.append(x)
+        for x in nums:
+            if x==2:
+                r.append(x)
+        nums[:]=r
